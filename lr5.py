@@ -35,3 +35,13 @@ else:
     print("Количество найденных значений разных типов не совпадает")
 
 
+with open("task_add.txt", "r", encoding="utf-8") as file:
+    line_4 = file.read()
+
+match_4_1 = re.findall(r"(?<![A-Za-z0-9])(?:\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4}|\d{4}[-/.]\d{1,2}[-/.]\d{1,2})(?![A-Za-z0-9])", line_4)
+match_4_2 = re.findall(r"(?<![A-Za-z0-9@])[A-Za-z0-9_().-]+\.[A-Za-z0-9]*[A-Za-z][A-Za-z0-9]*(?![A-Za-z0-9])", line_4)
+match_4_3 = re.findall(r"(?<![A-Za-z0-9])\+(?:[()./-]*\d){10,15}(?![A-Za-z0-9])", line_4)
+
+print("Даты:", match_4_1)
+print("Названия файлов:", match_4_2)
+print("Телефонные номера:", match_4_3)
